@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mapSearchLinks } from './menu-pick';
+import { mapSearchLinks } from './menu-pick.ts';
 
 test('Korean diners can search the selected dish in three map providers', () => {
   const links = mapSearchLinks('비빔밥', '맛집', 'ko');

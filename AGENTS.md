@@ -21,7 +21,8 @@
 
 ## 검증·참조
 
-- **shadcn lint 필수(2026-10-06 세운 결정, Claude·Codex·Grok Build·Grok Bot·Cursor 공통)**: UI·컴포넌트·스타일(`src/**/*.{astro,tsx,ts,jsx,js}`)을 바꿨으면 끝내기 전에 `npm run lint`(`astro check` + `npm run lint:shadcn`)를 돌리고, 실패하면 push하지 않는다. `lint:shadcn`은 공식 [`@shadcn/lint`](https://github.com/shadcn-ui/lint) 규칙을 `eslint.config.mjs`로 실행하며 CI에서도 차단한다. 검사 대상: raw 팔레트 색(`bg-pink-500`), 임의값(`p-[13px]`), 인라인 style·`<style>` 요소, Tailwind가 만들지 못하는 클래스, `src/components/ui` 컴포넌트에 className으로 덧칠하기(레이아웃 클래스는 허용), 읽을 수 없는 동적 클래스. 도입 시점의 기존 위반은 `eslint-suppressions.json` 기준선이라 새 위반만 실패한다. 새 위반은 테마 토큰·컴포넌트 variant로 고치고, `--suppress-all`/`--suppress-rule`로 기준선을 늘려 통과시키지 않는다. 기존 위반을 고쳤으면 `npm run lint:shadcn:prune`으로 기준선을 줄인다.
+- **shadcn lint(2026-10-06 세운 결정, 모든 에이전트 공통)**: 규칙의 정본은 `eslint.config.mjs`이고 기계가 강제한다. `npm ci`를 하면 `.githooks/pre-commit`이 켜져 커밋할 때 바뀐 `src` 파일을 검사하고, CI `lint:shadcn`이 다시 막는다. 위반은 테마 토큰·컴포넌트 variant로 고친다. 기준선(`eslint-suppressions.json`)을 `--suppress-*`로 늘리거나 `OIYO_SKIP_HOOKS=1`로 훅을 건너뛰어 통과시키지 않는다. 기존 위반을 고쳤으면 `npm run lint:shadcn:prune`.
+- **테스트 연결(2026-11-30)**: 새 `*.test.*` 파일은 CI가 부르는 곳(테스트 스크립트, 또는 dist를 읽으면 CI 빌드 다음 단계)에 적어야 커밋·CI를 통과한다(`scripts/check-test-wiring.mjs`). 그날 4개 저장소에서 한 번도 돌지 않던 테스트 53개가 나왔고 그중 3개는 이미 깨져 있었다(blog).
 - 코드·콘텐츠 변경: `npm run type-check`, `npm run validate:i18n`, `npm run verify:harness`, `npm run build`, 빌드 후 `npm run audit:seo`·`npm run audit:links`.
 - 콘텐츠/컴포넌트 범위에 따라 `npm run audit:content-quality`, `npm run test:editorial-quality`, `npm run audit:magazine-compat`, `npm run validate:personality`도 실행한다. 실제 명령 목록은 package.json이 정본이다.
 - `audit:content-quality`는 기존 중복·금지제목·interactive 산문 래칫에 더해 출판 품질 축(허위 완결 제목, 홈페이지형 출처, 허위 권위, 그림 alt, 지식 시리즈 수치 예제)을 `config/editorial-quality-baseline.json` 천장으로 막는다. 천장을 올려서 PASS를 만들지 않는다. 등급 규칙은 `config/editorial-quality-tiers.json`. 현황만 보려면 `node scripts/audit-content-quality.mjs --inventory`.

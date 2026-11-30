@@ -27,12 +27,19 @@ for (const locale of locales) for (const slug of slugs) {
     assert.ok(index.includes(`href="https://tools.oiyo.net/${locale}/"`));
   });
 }
-test('related links go directly to Tools in every locale', () => {
+test('no live Blog page links to a moved tool through its Blog bridge', () => {
+  // 2026-11-30: the old sample page (sleep-calculator) moved to Tools too, so check every
+  // page that still lives on Blog instead of one sample.
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : e.name === 'index.html' ? [join(dir, e.name)] : []);
   for (const locale of locales) {
-    // word-counter itself moved in W7, so a page that still lives on Blog carries the sample.
-    const html = read(`dist/${locale}/sleep-calculator/index.html`);
-    assert.ok(html.includes(`href="https://tools.oiyo.net/${locale}/hours-calculator/"`));
-    assert.ok(!html.includes(`href="/${locale}/hours-calculator/"`));
+    for (const file of walk(fileURLToPath(new URL(`../dist/${locale}/`, import.meta.url)))) {
+      const html = readFileSync(file, 'utf8');
+      if (html.includes('http-equiv="refresh"')) continue;
+      for (const slug of ['hours-calculator', ...slugs]) {
+        assert.ok(!html.includes(`href="/${locale}/${slug}/"`), `${file} links /${locale}/${slug}/`);
+      }
+    }
   }
 });
 test('public SEO audit accepts only exact noindex Tools bridges, not arbitrary host exceptions', () => {

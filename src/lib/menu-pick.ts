@@ -1,4 +1,4 @@
-import menuData, { type CountryType, type MenuItem } from '@/lib/menu-data';
+import menuData, { type CountryType, type MenuItem } from './menu-data.ts';
 
 export type MealMode = 'any' | 'lunch' | 'dinner';
 
