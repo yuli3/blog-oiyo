@@ -49,14 +49,14 @@ jobs:
       - name: Validate i18n keys
         run: npm run validate:i18n
 
-      - name: Monitor PPI geometry and input regression
-        run: npm run test:monitor-ppi
+      # 2026-11-30: 테스트를 하나씩 CI에 적던 방식에서 40개 파일이 한 번도 돌지 않았다
+      # (그중 3개는 이미 깨져 있었다). 이제 src의 모든 *.test.ts를 한 번에 돌리고,
+      # check-test-wiring이 CI에 연결 안 된 테스트 파일을 막는다.
+      - name: Test wiring (every test file runs in CI)
+        run: node scripts/check-test-wiring.mjs
 
-      - name: Sampling lab determinism and share API origin guard
-        run: node --experimental-strip-types --test src/lib/sampling-lab.test.ts src/lib/cloud-state/same-origin.test.ts
-
-      - name: Payroll, rent eligibility and currency comparison regression
-        run: node --experimental-strip-types --test src/lib/kr-payroll-2026.test.ts src/lib/kr-year-end-2026.test.ts src/lib/calculator-corrections.test.ts
+      - name: Unit tests (all src tests + editorial quality)
+        run: npm run test:unit
 
       - name: Verify harness
         run: npm run verify:harness
@@ -86,7 +86,7 @@ jobs:
         run: node scripts/check-grok-art.mjs
 
       - name: Loan and Tools wave migration contracts
-        run: node --test scripts/loan-migration.test.mjs scripts/tools-w*-cutover.test.mjs
+        run: node --test scripts/loan-migration.test.mjs scripts/tools-w*-cutover.test.mjs scripts/file-utilities-migration.test.mjs scripts/ppi-cutover.test.mjs
 
       - name: Verify typing migration in built HTML and redirects
         run: node --test scripts/typing-migration.test.mjs
