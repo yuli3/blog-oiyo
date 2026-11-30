@@ -31,10 +31,12 @@ const PRIVACY_LINKS: LinkTable = {
     { label: "Google Ads Settings", href: "https://www.google.com/settings/ads" },
     { label: "aboutads.info", href: "https://optout.aboutads.info/" },
   ],
-  // §8 Your Rights
-  7: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }],
-  // §11 Contact
-  10: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }],
+  // §7 OIYO News accounts and community (2026-11-30)
+  6: [{ label: "news.oiyo.net/account", href: "https://news.oiyo.net/account/" }],
+  // §9 Your Rights
+  8: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }],
+  // §12 Contact
+  11: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }],
 };
 
 const TERMS_LINKS: LinkTable = {
