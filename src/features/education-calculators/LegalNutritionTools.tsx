@@ -219,7 +219,7 @@ export function NutritionCalculator({ locale = 'ko' }: { locale?: 'ko' | 'en' | 
   const bars = [
     { label: copy.protein, val: totals.protein, max: 60, unit: 'g', color: 'bg-sky-400' },
     { label: copy.fat, val: totals.fat, max: 65, unit: 'g', color: 'bg-amber-400' },
-    { label: copy.carb, val: totals.carb, max: 300, unit: 'g', color: 'bg-emerald-400' },
+    { label: copy.carb, val: totals.carb, max: 300, unit: 'g', color: 'bg-primary/60' },
     { label: copy.fiber, val: totals.fiber, max: 25, unit: 'g', color: 'bg-teal-400' },
     { label: copy.sodium, val: totals.sodium, max: 2000, unit: 'mg', color: 'bg-rose-400' },
   ];
@@ -236,7 +236,7 @@ export function NutritionCalculator({ locale = 'ko' }: { locale?: 'ko' | 'en' | 
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder={copy.placeholder}
-            className="w-full pl-10 pr-4 py-2.5 border-2 border-border rounded-xl text-sm focus:border-emerald-400 outline-none transition-colors" />
+            className="w-full pl-10 pr-4 py-2.5 border-2 border-border rounded-xl text-sm focus:border-primary outline-none transition-colors" />
         </div>
 
         {/* Search results */}
@@ -253,7 +253,7 @@ export function NutritionCalculator({ locale = 'ko' }: { locale?: 'ko' | 'en' | 
                     <p className="text-sm font-bold text-slate-800">{food.name[L]}</p>
                     <p className="text-xs text-slate-400">{food.per100g.kcal}kcal · P{food.per100g.protein}g · F{food.per100g.fat}g · C{food.per100g.carb}g /100g</p>
                   </div>
-                  <span className="text-xs text-emerald-600 font-bold">+ {copy.add}</span>
+                  <span className="text-xs text-primary font-bold">+ {copy.add}</span>
                 </button>
               ))
             )}
@@ -277,7 +277,7 @@ export function NutritionCalculator({ locale = 'ko' }: { locale?: 'ko' | 'en' | 
                 <div className="flex items-center gap-1.5">
                   <input type="number" value={grams} min={0} max={2000}
                     onChange={e => updateGrams(idx, parseInt(e.target.value) || 0)}
-                    className="w-16 border border-border rounded-lg px-2 py-1.5 text-sm font-bold text-center focus:border-emerald-400 outline-none" />
+                    className="w-16 border border-border rounded-lg px-2 py-1.5 text-sm font-bold text-center focus:border-primary outline-none" />
                   <span className="text-xs text-slate-400">{copy.grams}</span>
                 </div>
                 <button onClick={() => remove(idx)} className="p-1 hover:bg-rose-50 rounded-lg text-slate-300 hover:text-rose-400 transition-colors">
@@ -290,10 +290,10 @@ export function NutritionCalculator({ locale = 'ko' }: { locale?: 'ko' | 'en' | 
 
         {/* Totals */}
         {selected.length > 0 && (
-          <div className="space-y-3 bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+          <div className="space-y-3 bg-card rounded-2xl p-4 border border-border">
             <div className="flex items-end justify-between">
               <p className="font-bold text-slate-700">{copy.total}</p>
-              <p className="text-3xl font-black text-emerald-700">{Math.round(totals.kcal)}<span className="text-sm font-bold ml-1">kcal</span></p>
+              <p className="text-3xl font-black text-primary">{Math.round(totals.kcal)}<span className="text-sm font-bold ml-1">kcal</span></p>
             </div>
             <div className="space-y-2">
               {bars.map(({ label, val, max, unit, color }) => (

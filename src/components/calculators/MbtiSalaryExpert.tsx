@@ -95,8 +95,8 @@ const MbtiSalaryExpert: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' })
                         <h4 className="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-2">💰 {t.salaryInsight}</h4>
                         <p className="text-slate-800 text-base leading-relaxed">{data.insight}</p>
                     </div>
-                    <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-100">
-                        <h4 className="text-xs font-bold text-emerald-500 uppercase tracking-widest mb-2">🎯 {t.negotiationStrategy}</h4>
+                    <div className="p-5 rounded-2xl bg-card border border-border">
+                        <h4 className="text-xs font-bold text-foreground uppercase tracking-widest mb-2">🎯 {t.negotiationStrategy}</h4>
                         <p className="text-slate-800 text-base leading-relaxed">{data.strategy}</p>
                     </div>
                 </div>

@@ -181,21 +181,21 @@ export default function ImagePixelator({ locale }: { locale: Locale }) {
   };
 
   const buttonClass =
-    "rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700";
+    "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-strong";
   const secondaryButtonClass =
     "cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-card";
 
   return (
     <GameContainer title={t.title} subtitle={t.subtitle}>
       <div className="space-y-5">
-        <p className="rounded-lg border border-green-100 bg-green-50 px-4 py-3 text-sm leading-6 text-green-900">
+        <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm leading-6 text-foreground">
           {t.privacy}
         </p>
 
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFileSelect} />
 
         {!imageSrc ? (
-          <button type="button" className="w-full rounded-xl border-2 border-dashed border-slate-300 bg-card px-4 py-6 sm:py-12 text-center transition hover:border-green-300 hover:bg-green-50" onClick={() => inputRef.current?.click()}>
+          <button type="button" className="w-full rounded-xl border-2 border-dashed border-slate-300 bg-card px-4 py-6 sm:py-12 text-center transition hover:border-primary hover:bg-muted" onClick={() => inputRef.current?.click()}>
             <span className="block text-base font-semibold text-foreground">{t.upload}</span>
             <span className="mt-2 block text-sm text-slate-600">{t.empty}</span>
           </button>
@@ -204,7 +204,7 @@ export default function ImagePixelator({ locale }: { locale: Locale }) {
             <div className="rounded-xl border border-border bg-card p-3">
               <div className="mb-2 flex items-center justify-between gap-3">
                 <span className="text-xs font-semibold uppercase text-muted-foreground">{t.preview}</span>
-                <span className="rounded-full bg-green-50 px-2 py-1 text-xs font-semibold text-green-800">{pixelSize}px</span>
+                <span className="rounded-full bg-card px-2 py-1 text-xs font-semibold text-foreground">{pixelSize}px</span>
               </div>
               <canvas ref={canvasRef} className="max-h-[520px] w-full rounded-lg object-contain" style={{ imageRendering: "pixelated" }} />
             </div>

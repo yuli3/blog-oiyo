@@ -101,10 +101,10 @@ export default function PersonaPathTest({ locale: localeProp }: Props) {
     const r = t.results[topDim];
     return (
       <div className="not-prose my-6 sm:my-10 p-4 sm:p-8 bg-card border border-border rounded-3xl shadow-xl max-w-2xl mx-auto text-center space-y-6">
-        <p className="text-xs font-bold text-green-500 uppercase tracking-widest">{t.resultLabel}</p>
+        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{t.resultLabel}</p>
         <div className="text-6xl">{r.emoji}</div>
         <h3 className="text-3xl font-black text-foreground">{r.title}</h3>
-        <div className="p-4 sm:p-6 bg-green-50 rounded-2xl border border-green-100">
+        <div className="p-4 sm:p-6 bg-card rounded-2xl border border-border">
           <p className="text-slate-700 text-base leading-relaxed">{r.desc}</p>
         </div>
         <button onClick={() => { setAnswers({}); setPhase("quiz"); }} className="text-slate-400 text-sm hover:underline">{t.retake}</button>
@@ -118,7 +118,7 @@ export default function PersonaPathTest({ locale: localeProp }: Props) {
         <h3 className="text-2xl font-black text-foreground">{t.title}</h3>
         <p className="text-sm text-muted-foreground mt-2">{t.description}</p>
         <div className="mt-3 h-2 bg-slate-100 rounded-full">
-          <div className="h-2 bg-green-500 rounded-full transition-all" style={{ width: `${(Object.keys(answers).length / t.questions.length) * 100}%` }} />
+          <div className="h-2 bg-primary rounded-full transition-all" style={{ width: `${(Object.keys(answers).length / t.questions.length) * 100}%` }} />
         </div>
       </div>
       <div className="space-y-5 sm:space-y-8">
@@ -130,7 +130,7 @@ export default function PersonaPathTest({ locale: localeProp }: Props) {
                 <button
                   key={v}
                   onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: v + 1 }))}
-                  className={`py-2 px-1 text-[10px] rounded-lg border transition-all ${answers[q.id] === v + 1 ? "bg-green-600 border-green-600 text-white font-bold shadow-md" : "bg-card border-border text-muted-foreground hover:bg-slate-100"}`}
+                  className={`py-2 px-1 text-[10px] rounded-lg border transition-all ${answers[q.id] === v + 1 ? "bg-primary border-primary text-white font-bold shadow-md" : "bg-card border-border text-muted-foreground hover:bg-slate-100"}`}
                 >
                   {opt}
                 </button>
@@ -143,7 +143,7 @@ export default function PersonaPathTest({ locale: localeProp }: Props) {
         <button
           disabled={!isComplete}
           onClick={() => setPhase("result")}
-          className={`px-5 sm:px-10 py-3 rounded-2xl font-bold text-base transition-all ${isComplete ? "bg-green-600 text-white hover:bg-green-700 shadow-lg" : "bg-slate-200 text-slate-400 cursor-not-allowed"}`}
+          className={`px-5 sm:px-10 py-3 rounded-2xl font-bold text-base transition-all ${isComplete ? "bg-primary text-white hover:bg-primary-strong shadow-lg" : "bg-slate-200 text-slate-400 cursor-not-allowed"}`}
         >
           {lang === "ko" ? "결과 보기" : "See Results"}
         </button>

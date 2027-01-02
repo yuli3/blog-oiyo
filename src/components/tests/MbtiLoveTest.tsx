@@ -1064,10 +1064,10 @@ export default function MbtiLoveTest({ locale = 'ko' }: Props) {
         {/* Strengths & Weaknesses */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="bg-card border rounded-xl p-4 space-y-2">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-green-600">{t.strengths}</h3>
+            <h3 className="font-bold text-xs uppercase tracking-wider text-foreground">{t.strengths}</h3>
             <ul className="space-y-1">
               {data.strengths.map((s, i) => (
-                <li key={i} className="text-xs flex gap-1.5"><span className="text-green-500 mt-0.5">✓</span>{s}</li>
+                <li key={i} className="text-xs flex gap-1.5"><span className="text-muted-foreground mt-0.5">✓</span>{s}</li>
               ))}
             </ul>
           </div>

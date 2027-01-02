@@ -42,7 +42,7 @@ export const CVPLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => {
   return (
     <Card className="p-4 sm:p-6 bg-card border-border shadow-xl mt-5 sm:mt-8">
       <div className="flex items-center gap-2 mb-6 text-foreground border-b pb-4">
-        <Target className="text-green-500" />
+        <Target className="text-primary" />
         <h3 className="text-xl font-bold">{c.title}</h3>
       </div>
 
@@ -76,8 +76,8 @@ export const CVPLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => {
             />
           </div>
 
-          <div className="p-4 rounded-xl border border-green-200 bg-green-50/50">
-            <div className="text-[10px] font-black uppercase tracking-widest text-green-700 mb-3">
+          <div className="p-4 rounded-xl border border-border bg-card/50">
+            <div className="text-[10px] font-black uppercase tracking-widest text-primary mb-3">
               {c.key}
             </div>
             <div className="space-y-3 text-sm">
@@ -95,7 +95,7 @@ export const CVPLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">{c.bep}</span>
-                <span className="font-mono font-bold text-green-700">
+                <span className="font-mono font-bold text-primary">
                   {c.units(breakEvenPoint)}
                 </span>
               </div>
@@ -105,7 +105,7 @@ export const CVPLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => {
 
         <div className="lg:col-span-2">
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">
-            <TrendingUp className="text-green-500" size={14} /> {c.viz}
+            <TrendingUp className="text-primary" size={14} /> {c.viz}
           </div>
           <CVPChart
             sellingPrice={sellingPrice}
@@ -151,7 +151,7 @@ export const SamplingErrorLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => 
   return (
     <Card className="p-4 sm:p-6 bg-card border-border shadow-xl mt-5 sm:mt-8">
       <div className="flex items-center gap-2 mb-6 text-foreground border-b pb-4">
-        <Target className="text-green-500" />
+        <Target className="text-primary" />
         <h3 className="text-xl font-bold">{c.title}</h3>
       </div>
 
@@ -184,8 +184,8 @@ export const SamplingErrorLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => 
               className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold text-foreground"
             />
           </div>
-          <div className="p-4 rounded-xl border border-green-200 bg-green-50/50">
-            <div className="text-[10px] font-black uppercase tracking-widest text-green-700 mb-3">
+          <div className="p-4 rounded-xl border border-border bg-card/50">
+            <div className="text-[10px] font-black uppercase tracking-widest text-primary mb-3">
               {c.summary}
             </div>
             <div className="space-y-3 text-sm">
@@ -197,7 +197,7 @@ export const SamplingErrorLab: React.FC<{ lang?: Lang }> = ({ lang = "ko" }) => 
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">{c.spread}</span>
-                <span className="font-mono font-bold text-green-700">
+                <span className="font-mono font-bold text-primary">
                   {spread.toFixed(1)}
                 </span>
               </div>

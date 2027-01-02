@@ -79,8 +79,8 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
   const invalidTerm = Boolean(error) && Number(termMonths) <= 0;
 
   return (
-    <div className="not-prose my-7 sm:my-12 p-6 md:p-8 bg-gradient-to-br from-green-50 to-green-50 border border-green-200 rounded-3xl shadow-xl">
-      <h3 className="text-xl font-bold text-green-900 mb-6">
+    <div className="not-prose my-7 sm:my-12 p-6 md:p-8 bg-gradient-to-br from-card to-card border border-border rounded-3xl shadow-xl">
+      <h3 className="text-xl font-bold text-foreground mb-6">
         {locale === 'ko' ? '대출 계산기 (원리금균등상환)' : 'Loan Repayment Calculator'}
       </h3>
 
@@ -89,10 +89,10 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
         <div className="space-y-4">
           <FieldGroup className="gap-4">
             <Field>
-              <FieldLabel htmlFor="loan-amount" className="text-sm font-bold text-green-800">
+              <FieldLabel htmlFor="loan-amount" className="text-sm font-bold text-foreground">
                 {locale === 'ko' ? '대출금액' : 'Loan Amount'}
               </FieldLabel>
-              <InputGroup className="min-h-12 border-green-200 bg-card focus-within:border-green-500 focus-within:ring-green-500/20">
+              <InputGroup className="min-h-12 border-border bg-card focus-within:border-primary focus-within:ring-primary/20">
                 <InputGroupInput
                   id="loan-amount"
                   type="number"
@@ -102,17 +102,17 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
                   aria-invalid={invalidLoanAmount}
                   aria-describedby={invalidLoanAmount ? 'loan-input-error' : undefined}
                 />
-                <InputGroupAddon className="border-green-100 text-xs text-green-700">
+                <InputGroupAddon className="border-border text-xs text-primary">
                   {locale === 'ko' ? '원' : 'KRW'}
                 </InputGroupAddon>
               </InputGroup>
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="loan-annual-rate" className="text-sm font-bold text-green-800">
+              <FieldLabel htmlFor="loan-annual-rate" className="text-sm font-bold text-foreground">
                 {locale === 'ko' ? '연이자율' : 'Annual Interest Rate'}
               </FieldLabel>
-              <InputGroup className="min-h-12 border-green-200 bg-card focus-within:border-green-500 focus-within:ring-green-500/20">
+              <InputGroup className="min-h-12 border-border bg-card focus-within:border-primary focus-within:ring-primary/20">
                 <InputGroupInput
                   id="loan-annual-rate"
                   type="number"
@@ -124,19 +124,19 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
                   aria-invalid={invalidAnnualRate}
                   aria-describedby={invalidAnnualRate ? 'loan-input-error' : undefined}
                 />
-                <InputGroupAddon className="border-green-100 text-xs text-green-700">%</InputGroupAddon>
+                <InputGroupAddon className="border-border text-xs text-primary">%</InputGroupAddon>
               </InputGroup>
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="loan-term" className="text-sm font-bold text-green-800">
+              <FieldLabel htmlFor="loan-term" className="text-sm font-bold text-foreground">
                 {locale === 'ko' ? '대출기간' : 'Loan Term'}
               </FieldLabel>
             <select
               id="loan-term"
               value={termMonths}
               onChange={(e) => setTermMonths(e.target.value)}
-              className="w-full p-3 bg-card border border-green-200 rounded-xl focus:ring-2 focus:ring-green-400 outline-none"
+              className="w-full p-3 bg-card border border-border rounded-xl focus:ring-2 focus:ring-primary outline-none"
               aria-invalid={invalidTerm}
               aria-describedby={invalidTerm ? 'loan-input-error' : undefined}
             >
@@ -155,14 +155,14 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
           <div className="flex gap-3 pt-2">
             <button
               onClick={calculate}
-              className="flex-1 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition-colors"
+              className="flex-1 py-3 bg-primary hover:bg-primary-strong text-white font-bold rounded-xl transition-colors"
               aria-label={locale === 'ko' ? '계산하기' : 'Calculate'}
             >
               {locale === 'ko' ? '계산하기' : 'Calculate'}
             </button>
             <button
               onClick={reset}
-              className="px-5 py-3 bg-card border border-green-300 hover:bg-green-50 text-green-700 font-bold rounded-xl transition-colors"
+              className="px-5 py-3 bg-card border border-border hover:bg-muted text-primary font-bold rounded-xl transition-colors"
               aria-label={locale === 'ko' ? '초기화' : 'Reset'}
             >
               {locale === 'ko' ? '초기화' : 'Reset'}
@@ -174,27 +174,27 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
         <div className="flex flex-col justify-center space-y-4">
           {result ? (
             <>
-              <div className="p-5 bg-green-600 text-white rounded-2xl text-center">
+              <div className="p-5 bg-primary text-white rounded-2xl text-center">
                 <p className="text-xs font-bold uppercase tracking-widest opacity-80 mb-1">
                   {locale === 'ko' ? '월 상환액' : 'Monthly Payment'}
                 </p>
                 <p className="text-4xl font-bold">{fmt(result.monthlyPayment)}원</p>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-card rounded-2xl border border-green-100 text-center">
+                <div className="p-4 bg-card rounded-2xl border border-border text-center">
                   <p className="text-xs text-muted-foreground font-bold mb-1">{locale === 'ko' ? '총 상환액' : 'Total Payment'}</p>
-                  <p className="text-lg font-bold text-green-700">{fmt(result.totalPayment)}원</p>
+                  <p className="text-lg font-bold text-foreground">{fmt(result.totalPayment)}원</p>
                 </div>
-                <div className="p-4 bg-card rounded-2xl border border-green-100 text-center">
+                <div className="p-4 bg-card rounded-2xl border border-border text-center">
                   <p className="text-xs text-muted-foreground font-bold mb-1">{locale === 'ko' ? '총 이자' : 'Total Interest'}</p>
                   <p className="text-lg font-bold text-amber-600">{fmt(result.totalInterest)}원</p>
                 </div>
               </div>
             </>
           ) : (
-            <div className="flex flex-col items-center justify-center h-40 text-green-300">
+            <div className="flex flex-col items-center justify-center h-40 text-muted-foreground">
               <span className="text-4xl mb-2" aria-hidden="true">🏦</span>
-              <p className="text-sm font-bold text-green-400">
+              <p className="text-sm font-bold text-muted-foreground">
                 {locale === 'ko' ? '정보를 입력하고 계산하세요' : 'Enter info and calculate'}
               </p>
             </div>
@@ -205,25 +205,25 @@ const LoanCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'ko' }) =
       {/* Schedule table */}
       {result && result.schedule.length > 0 && (
         <div className="mt-5 sm:mt-8 overflow-x-auto">
-          <h4 className="text-sm font-bold text-green-800 mb-3">
+          <h4 className="text-sm font-bold text-foreground mb-3">
             {locale === 'ko' ? '상환 스케줄 (첫 12개월)' : 'Repayment Schedule (First 12 months)'}
           </h4>
           <table className="w-full text-sm border-collapse" aria-label={locale === 'ko' ? '상환 스케줄 표' : 'Repayment schedule table'}>
             <thead>
-              <tr className="bg-green-100">
-                <th className="p-2 text-left font-bold text-green-800 rounded-tl-xl">{locale === 'ko' ? '회차' : 'Month'}</th>
-                <th className="p-2 text-right font-bold text-green-800">{locale === 'ko' ? '월 납입액' : 'Payment'}</th>
-                <th className="p-2 text-right font-bold text-green-800">{locale === 'ko' ? '원금' : 'Principal'}</th>
-                <th className="p-2 text-right font-bold text-green-800">{locale === 'ko' ? '이자' : 'Interest'}</th>
-                <th className="p-2 text-right font-bold text-green-800 rounded-tr-xl">{locale === 'ko' ? '잔금' : 'Balance'}</th>
+              <tr className="bg-muted">
+                <th className="p-2 text-left font-bold text-foreground rounded-tl-xl">{locale === 'ko' ? '회차' : 'Month'}</th>
+                <th className="p-2 text-right font-bold text-foreground">{locale === 'ko' ? '월 납입액' : 'Payment'}</th>
+                <th className="p-2 text-right font-bold text-foreground">{locale === 'ko' ? '원금' : 'Principal'}</th>
+                <th className="p-2 text-right font-bold text-foreground">{locale === 'ko' ? '이자' : 'Interest'}</th>
+                <th className="p-2 text-right font-bold text-foreground rounded-tr-xl">{locale === 'ko' ? '잔금' : 'Balance'}</th>
               </tr>
             </thead>
             <tbody>
               {result.schedule.map((row) => (
-                <tr key={row.month} className="border-b border-green-100 hover:bg-green-50">
-                  <td className="p-2 font-bold text-green-700">{row.month}</td>
+                <tr key={row.month} className="border-b border-border hover:bg-muted">
+                  <td className="p-2 font-bold text-foreground">{row.month}</td>
                   <td className="p-2 text-right">{fmt(row.payment)}</td>
-                  <td className="p-2 text-right text-green-600">{fmt(row.principal)}</td>
+                  <td className="p-2 text-right text-muted-foreground">{fmt(row.principal)}</td>
                   <td className="p-2 text-right text-amber-600">{fmt(row.interest)}</td>
                   <td className="p-2 text-right">{fmt(row.balance)}</td>
                 </tr>

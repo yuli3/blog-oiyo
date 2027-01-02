@@ -614,7 +614,7 @@ export default function VocabFlashcard({ locale }: Props) {
 
       {/* Today count */}
       <div className="flex justify-center">
-        <div className="inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-1.5 text-sm text-green-700">
+        <div className="inline-flex items-center gap-2 rounded-full bg-muted px-4 py-1.5 text-sm text-primary">
           <span>📅</span>
           <span>{t.todayLabel}: <strong>{todayCount}</strong></span>
         </div>
@@ -628,8 +628,8 @@ export default function VocabFlashcard({ locale }: Props) {
             onClick={() => changeDeck(dk)}
             className={`rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
               selectedDeck === dk
-                ? "border-green-500 bg-green-500 text-white"
-                : "border-border bg-card text-gray-600 hover:border-green-400"
+                ? "border-primary bg-primary text-white"
+                : "border-border bg-card text-gray-600 hover:border-primary"
             }`}
           >
             <div>{t.decks[dk]}</div>
@@ -643,13 +643,13 @@ export default function VocabFlashcard({ locale }: Props) {
         <div className="flex justify-between text-xs text-muted-foreground mb-1">
           <span>{t.cardCount} {Math.min(idx + 1, total)} / {total}</span>
           <span className="flex gap-3">
-            <span className="text-green-600">{t.knownLabel}: {known.size}</span>
+            <span className="text-primary">{t.knownLabel}: {known.size}</span>
             <span className="text-red-500">{t.unknownLabel}: {unknown.size}</span>
           </span>
         </div>
         <div className="h-2 rounded-full bg-gray-200">
           <div
-            className="h-2 rounded-full bg-gradient-to-r from-green-400 to-green-500 transition-all duration-300"
+            className="h-2 rounded-full bg-gradient-to-r from-primary to-primary transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -673,7 +673,7 @@ export default function VocabFlashcard({ locale }: Props) {
             >
               {/* Front */}
               <div
-                className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-green-300 bg-card shadow-lg p-4 sm:p-6 text-center"
+                className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-border bg-card shadow-lg p-4 sm:p-6 text-center"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <p className="text-3xl font-extrabold text-foreground mb-3">
@@ -683,12 +683,12 @@ export default function VocabFlashcard({ locale }: Props) {
               </div>
               {/* Back */}
               <div
-                className="absolute inset-0 flex flex-col items-start justify-center rounded-2xl border-2 border-green-400 bg-green-50 shadow-lg p-4 sm:p-6 space-y-3"
+                className="absolute inset-0 flex flex-col items-start justify-center rounded-2xl border-2 border-primary bg-card shadow-lg p-4 sm:p-6 space-y-3"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
               >
-                <p className="text-xs font-semibold text-green-600 uppercase tracking-wider">{t.meaningLabel}</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t.meaningLabel}</p>
                 <p className="text-base font-semibold text-foreground">{current.meaning}</p>
-                <p className="text-xs font-semibold text-green-600 uppercase tracking-wider">{t.exampleLabel}</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t.exampleLabel}</p>
                 <p className="text-sm italic text-gray-600">"{current.example}"</p>
               </div>
             </div>
@@ -708,7 +708,7 @@ export default function VocabFlashcard({ locale }: Props) {
               </button>
               <button
                 onClick={handleKnow}
-                className="flex-1 rounded-xl border-2 border-green-400 bg-green-50 py-3 font-semibold text-green-700 hover:bg-green-100 transition-colors"
+                className="flex-1 rounded-xl border-2 border-primary bg-card py-3 font-semibold text-primary hover:bg-muted transition-colors"
               >
                 {t.knowBtn}
               </button>
@@ -722,7 +722,7 @@ export default function VocabFlashcard({ locale }: Props) {
           <p className="text-xl font-bold text-foreground">{t.completedTitle}</p>
           <p className="text-muted-foreground">{t.completedMsg}</p>
           <div className="flex gap-2 justify-center text-sm">
-            <span className="rounded-full bg-green-100 px-3 py-1 text-green-700">
+            <span className="rounded-full bg-muted px-3 py-1 text-primary">
               {t.knownLabel}: {known.size}
             </span>
             <span className="rounded-full bg-red-100 px-3 py-1 text-red-600">
@@ -738,7 +738,7 @@ export default function VocabFlashcard({ locale }: Props) {
                 {t.reviewUnknown} ({unknown.size})
               </button>
             ) : (
-              <div className="flex-1 rounded-xl bg-green-100 py-3 text-center font-semibold text-green-700">
+              <div className="flex-1 rounded-xl bg-muted py-3 text-center font-semibold text-primary">
                 {t.allKnown}
               </div>
             )}

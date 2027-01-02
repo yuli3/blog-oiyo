@@ -214,7 +214,7 @@ export default function LeaderPulseTest({ locale: localeProp }: Props) {
 
         <div className="rounded-xl border border-gray-100 bg-card p-5 shadow-sm space-y-3">
           <div>
-            <h3 className="font-semibold text-green-700">✅ {tx.strength}</h3>
+            <h3 className="font-semibold text-foreground">✅ {tx.strength}</h3>
             <p className="mt-1 text-sm text-gray-600">{rd.strength}</p>
           </div>
           <div className="rounded-lg p-4" style={{ background: `${r.color}10` }}>
@@ -256,7 +256,7 @@ export default function LeaderPulseTest({ locale: localeProp }: Props) {
       </div>
       <div className="flex items-center gap-3">
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100">
-          <div className="h-full rounded-full bg-green-500 transition-all duration-300" style={{ width: `${(idx / questions.length) * 100}%` }} />
+          <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${(idx / questions.length) * 100}%` }} />
         </div>
         <span className="text-sm text-muted-foreground">{tx.progress(idx + 1, questions.length)}</span>
       </div>
@@ -264,7 +264,7 @@ export default function LeaderPulseTest({ locale: localeProp }: Props) {
         <p className="mb-5 text-center text-lg font-medium text-gray-800">{q[locale]}</p>
         <div className="space-y-3">
           {q.options.map((opt, i) => (
-            <button key={i} onClick={() => pick(opt.type)} className="w-full rounded-xl border border-border px-4 py-3 text-left text-sm text-gray-700 transition hover:border-green-300 hover:bg-green-50">
+            <button key={i} onClick={() => pick(opt.type)} className="w-full rounded-xl border border-border px-4 py-3 text-left text-sm text-gray-700 transition hover:border-primary hover:bg-muted">
               {opt[locale]}
             </button>
           ))}

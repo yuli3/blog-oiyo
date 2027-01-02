@@ -165,19 +165,19 @@ export default function FaviconGenerator({ locale }: { locale: Locale }) {
   return (
     <GameContainer title={t.title} subtitle={t.subtitle}>
       <div className="space-y-5">
-        <p className="rounded-lg border border-green-100 bg-green-50 px-4 py-3 text-sm leading-6 text-green-900">
+        <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm leading-6 text-foreground">
           {t.privacy}
         </p>
 
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFileSelect} />
 
-        <button type="button" className="w-full rounded-xl border-2 border-dashed border-slate-300 bg-card px-4 py-6 sm:py-10 text-center transition hover:border-green-300 hover:bg-green-50" onClick={() => inputRef.current?.click()}>
+        <button type="button" className="w-full rounded-xl border-2 border-dashed border-slate-300 bg-card px-4 py-6 sm:py-10 text-center transition hover:border-primary hover:bg-muted" onClick={() => inputRef.current?.click()}>
           <span className="block text-base font-semibold text-foreground">{sourceUrl ? t.replace : t.upload}</span>
           <span className="mt-2 block text-sm text-slate-600">{t.empty}</span>
         </button>
 
         {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-800">{error}</p>}
-        {isRendering && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm font-semibold text-green-800">{t.generated}...</p>}
+        {isRendering && <p className="rounded-lg bg-card px-3 py-2 text-sm font-semibold text-foreground">{t.generated}...</p>}
 
         {sourceUrl && (
           <figure className="rounded-xl border border-border bg-card p-4">

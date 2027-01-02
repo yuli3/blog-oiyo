@@ -902,7 +902,7 @@ export default function IQTest({ locale }: Props) {
       iq >= 130 ? "text-violet-600" :
       iq >= 120 ? "text-indigo-600" :
       iq >= 110 ? "text-blue-600" :
-      iq >= 90  ? "text-green-600" :
+      iq >= 90  ? "text-primary" :
       iq >= 80  ? "text-amber-600" :
       "text-red-500";
 
@@ -910,7 +910,7 @@ export default function IQTest({ locale }: Props) {
       iq >= 130 ? "from-violet-50 to-purple-50 border-violet-200" :
       iq >= 120 ? "from-indigo-50 to-blue-50 border-indigo-200" :
       iq >= 110 ? "from-blue-50 to-cyan-50 border-blue-200" :
-      iq >= 90  ? "from-green-50 to-emerald-50 border-green-200" :
+      iq >= 90  ? "from-card to-card border-border" :
       iq >= 80  ? "from-amber-50 to-yellow-50 border-amber-200" :
       "from-red-50 to-rose-50 border-red-200";
 

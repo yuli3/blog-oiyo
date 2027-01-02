@@ -263,8 +263,8 @@ export default function BurnoutTest({ locale: lp = 'ko' }: Props) {
         <ul className="space-y-1">{r.symptoms.map(s => <li key={s} className="text-sm text-muted-foreground flex gap-2"><span>•</span>{s}</li>)}</ul>
       </div>
       <div className="rounded-xl border bg-card p-4 space-y-2">
-        <h3 className="font-semibold text-sm text-green-600">{lb.recovery}</h3>
-        <ul className="space-y-1">{r.recovery.map(r => <li key={r} className="text-sm text-muted-foreground flex gap-2"><span className="text-green-500">→</span>{r}</li>)}</ul>
+        <h3 className="font-semibold text-sm text-foreground">{lb.recovery}</h3>
+        <ul className="space-y-1">{r.recovery.map(r => <li key={r} className="text-sm text-muted-foreground flex gap-2"><span className="text-primary">→</span>{r}</li>)}</ul>
       </div>
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-1">
         <h3 className="font-semibold text-sm text-amber-700">{lb.warning}</h3>
