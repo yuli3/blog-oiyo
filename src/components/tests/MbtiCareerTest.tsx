@@ -1230,11 +1230,11 @@ export default function MbtiCareerTest({ locale: localeProp = 'ko' }: Props) {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border bg-card p-4 space-y-2">
-          <h3 className="font-semibold text-sm text-green-600">{lb.workStrengths}</h3>
+          <h3 className="font-semibold text-sm text-foreground">{lb.workStrengths}</h3>
           <ul className="space-y-1">
             {r.workStrengths.map((s) => (
               <li key={s} className="text-xs text-muted-foreground flex items-start gap-1">
-                <span className="text-green-500 mt-0.5">+</span>{s}
+                <span className="text-primary mt-0.5">+</span>{s}
               </li>
             ))}
           </ul>

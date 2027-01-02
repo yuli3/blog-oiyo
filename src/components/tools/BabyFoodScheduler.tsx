@@ -503,14 +503,14 @@ const UI: Record<
 };
 
 const STAGE_COLORS: Record<Stage, string> = {
-  early: "from-green-400 to-emerald-500",
+  early: "from-primary to-primary",
   mid: "from-blue-400 to-cyan-500",
   late: "from-orange-400 to-amber-500",
   finish: "from-purple-400 to-pink-500",
 };
 
 const STAGE_BORDER: Record<Stage, string> = {
-  early: "border-emerald-300",
+  early: "border-border",
   mid: "border-blue-300",
   late: "border-amber-300",
   finish: "border-purple-300",
@@ -551,7 +551,7 @@ export default function BabyFoodScheduler({ locale }: Props) {
             max={24}
             value={months}
             onChange={(e) => setMonths(Number(e.target.value))}
-            className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-green-300 via-blue-300 via-orange-300 to-purple-300"
+            className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-primary/40 via-blue-300 via-orange-300 to-purple-300"
           />
           <div className="flex justify-between text-xs text-gray-400 mt-1">
             <span>4{t.monthUnit}</span>
@@ -592,7 +592,7 @@ export default function BabyFoodScheduler({ locale }: Props) {
       {/* Ingredients */}
       <div className="grid grid-cols-1 gap-4">
         {[
-          { label: t.veggiesLabel, items: stage.veggies[locale] ?? stage.veggies.en, color: "bg-green-50 border-green-200", badge: "bg-green-100 text-green-700" },
+          { label: t.veggiesLabel, items: stage.veggies[locale] ?? stage.veggies.en, color: "bg-card border-border", badge: "bg-muted text-primary" },
           { label: t.proteinsLabel, items: stage.proteins[locale] ?? stage.proteins.en, color: "bg-orange-50 border-orange-200", badge: "bg-orange-100 text-orange-700" },
           { label: t.grainsLabel, items: stage.grains[locale] ?? stage.grains.en, color: "bg-yellow-50 border-yellow-200", badge: "bg-yellow-100 text-yellow-700" },
         ].map(({ label, items, color, badge }) => (

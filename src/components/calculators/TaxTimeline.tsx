@@ -58,7 +58,7 @@ const LANES: Lane[] = [
   {
     name: { ko: '종합소득세 · 개인지방소득세', en: 'Comprehensive income tax + local' },
     who: { ko: '개인·프리랜서·사업자', en: 'Individuals / freelancers' },
-    color: 'bg-emerald-600',
+    color: 'bg-primary',
     bars: [
       { start: [5, 1], end: [5, 31], note: { ko: '신고·납부 (지방소득세 동시)', en: 'File & pay (incl. local income tax)' } },
       { start: [6, 1], end: [6, 30], light: true, note: { ko: '성실신고확인 대상자 연장', en: 'Extended for verified filers' } },
@@ -91,7 +91,7 @@ const LANES: Lane[] = [
   {
     name: { ko: '종소세 중간예납', en: 'Income tax interim' },
     who: { ko: '사업소득자', en: 'Business income earners' },
-    color: 'bg-emerald-400',
+    color: 'bg-primary/60',
     bars: [{ start: [11, 1], end: [11, 30], light: true, note: { ko: '고지서 기준 11/30까지', en: 'Pay by Nov 30 (billed)' } }],
   },
   {

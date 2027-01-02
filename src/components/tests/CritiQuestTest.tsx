@@ -241,7 +241,7 @@ export default function CritiQuestTest({ locale: localeProp }: Props) {
                         : "bg-red-500 border-red-500 text-white font-bold"
                       : "bg-rose-500 border-rose-500 text-white font-bold shadow-md";
                   } else if (isRevealed && opt.isCorrect) {
-                    cls = "bg-green-100 border-green-400 text-green-800";
+                    cls = "bg-muted border-primary text-foreground";
                   }
                   return (
                     <button

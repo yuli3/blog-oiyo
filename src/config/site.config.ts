@@ -10,7 +10,7 @@ export const siteConfig = {
   author: "Oiyo Team",
   locale: "en",
   locales: ["en", "ko", "ja", "fr", "es", "zh"],
-  themeColor: "#f7ecec",
+  themeColor: "#FFFFFF",
   features: {
     scrollSnap: false,
     pagination: true,

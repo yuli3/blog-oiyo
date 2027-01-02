@@ -377,7 +377,7 @@ export default function MenstrualCycleCalculator({ locale = 'ko' }: { locale?: L
               label={t.lutealPhase}
               date={result.lutealStart}
               subtext={`~ ${formatDate(result.nextPeriodStart, locale)}`}
-              colorClass="bg-green-50 border-green-200"
+              colorClass="bg-card border-border"
               icon="🌙"
             />
           </div>
@@ -396,7 +396,7 @@ export default function MenstrualCycleCalculator({ locale = 'ko' }: { locale?: L
               />
               {/* follicular */}
               <div
-                className="bg-green-300 flex items-center justify-center"
+                className="bg-primary/40 flex items-center justify-center"
                 style={{ width: `${((cycleLength - 14 - 5 - periodDuration) / cycleLength) * 100}%` }}
                 title={t.phaseFollicular}
               />
@@ -408,15 +408,15 @@ export default function MenstrualCycleCalculator({ locale = 'ko' }: { locale?: L
               />
               {/* luteal */}
               <div
-                className="bg-green-400 flex-1"
+                className="bg-primary/60 flex-1"
                 title={t.phaseLuteal}
               />
             </div>
             <div className="flex justify-between text-xs text-gray-400 mt-1">
               <span>🩸</span>
-              <span className="text-green-500">{t.phaseFollicular}</span>
+              <span className="text-primary">{t.phaseFollicular}</span>
               <span className="text-pink-500">💕</span>
-              <span className="text-green-500">{t.phaseLuteal}</span>
+              <span className="text-primary">{t.phaseLuteal}</span>
             </div>
           </div>
 

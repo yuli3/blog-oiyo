@@ -107,12 +107,12 @@ export default function YearEndTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
   return (
     <div className="not-prose my-5 sm:my-8 rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-green-600 to-green-500 px-4 sm:px-6 py-4">
+      <div className="bg-gradient-to-r from-primary to-primary px-4 sm:px-6 py-4">
         <div className="flex items-center gap-2">
           <span className="text-2xl">💸</span>
           <div>
             <h3 className="font-bold text-white text-lg leading-tight">연말정산 간이 계산기</h3>
-            <p className="text-green-100 text-xs mt-0.5">
+            <p className="text-primary-foreground text-xs mt-0.5">
               2026년 귀속(2027년 1~2월 정산) 기준 간이 추정 (실제와 차이 있을 수 있음)
             </p>
           </div>
@@ -133,7 +133,7 @@ export default function YearEndTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
               aria-invalid={salary.trim() !== '' && parseYearEndSalary(salary) === null}
               aria-describedby="year-end-salary-error"
               placeholder="예: 50,000,000"
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-right font-mono font-semibold focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-right font-mono font-semibold focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             {salary.trim() !== '' && parseYearEndSalary(salary) === null && (
               <p id="year-end-salary-error" role="alert" className="mt-2 text-sm text-destructive">{locale === 'en' ? 'Enter a non-negative whole amount in KRW. Commas may separate groups of three digits. No result is calculated from an invalid value.' : '총급여는 0 이상의 원 단위 정수로 입력해 주세요. 쉼표는 세 자리마다 쓸 수 있어요. 잘못된 값으로 결과를 계산하지 않아요.'}</p>
@@ -147,7 +147,7 @@ export default function YearEndTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
               value={paidTaxDisplay}
               onChange={handlePaidTax}
               placeholder="이미 납부한 소득세+지방세"
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-right font-mono font-semibold focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-right font-mono font-semibold focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
         </div>
@@ -162,8 +162,8 @@ export default function YearEndTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
                 onClick={() => setDependents(n)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium border transition-all ${
                   dependents === n
-                    ? 'bg-green-600 text-white border-green-600'
-                    : 'border-border text-muted-foreground hover:border-green-400'
+                    ? 'bg-primary text-white border-primary'
+                    : 'border-border text-muted-foreground hover:border-primary'
                 }`}
               >
                 {n}명
@@ -189,7 +189,7 @@ export default function YearEndTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
                   value={d.value ? parseInt(d.value).toLocaleString('ko-KR') : ''}
                   onChange={(e) => handleDeduction(d.id, e.target.value)}
                   placeholder="0"
-                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-right text-sm font-mono focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-right text-sm font-mono focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             ))}
@@ -254,7 +254,7 @@ export default function YearEndTaxCalculator({ locale = 'ko' }: { locale?: 'ko' 
 
         <p className="text-xs text-muted-foreground text-center">
           ※ 간이 계산 결과입니다. 실제 연말정산은 개인 상황에 따라 달라집니다.
-          정확한 계산은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer" className="text-green-600 underline">국세청 홈택스</a>를 이용하세요.
+          정확한 계산은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer" className="text-primary underline">국세청 홈택스</a>를 이용하세요.
         </p>
       </div>
     </div>

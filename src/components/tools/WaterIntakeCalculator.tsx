@@ -167,7 +167,7 @@ const WaterIntakeCalculator: React.FC<{ locale?: 'ko' | 'en' }> = ({ locale = 'k
                         </div>
                         <div className="flex justify-between">
                             <span className="text-stone-500">{t.activityBonus}</span>
-                            <span className="font-black text-emerald-400">+{activityBonus} ml</span>
+                            <span className="font-black text-on-dark-accent">+{activityBonus} ml</span>
                         </div>
                         <div className="flex justify-between">
                             <span className="text-stone-500">{t.tempBonus}</span>

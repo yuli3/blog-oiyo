@@ -490,7 +490,7 @@ export default function DividendCalendar({ locale = "ko" }: { locale?: Locale })
                   <p className="text-xs text-muted-foreground truncate">{stock.name[locale]}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-sm font-black text-green-600">{stock.dividendYield}</p>
+                  <p className="text-sm font-black text-foreground">{stock.dividendYield}</p>
                   <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${TYPE_COLOR[stock.type]}`}>
                     {stock.currency}
                   </span>
@@ -516,7 +516,7 @@ function DetailCell({
   return (
     <div className={`p-3 rounded-xl bg-muted/40 border border-border ${wide ? "col-span-2" : ""}`}>
       <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">{label}</p>
-      <p className={`text-sm font-bold mt-0.5 ${highlight ? "text-green-600" : "text-foreground"}`}>
+      <p className={`text-sm font-bold mt-0.5 ${highlight ? "text-foreground" : "text-foreground"}`}>
         {value}
       </p>
     </div>

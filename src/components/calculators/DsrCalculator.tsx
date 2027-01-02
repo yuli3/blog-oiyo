@@ -140,7 +140,7 @@ const DsrCalculator: React.FC = () => {
                                 ⚠️ 현재 규제 한도(40%)를 초과하였습니다. 대출 기간을 늘리거나 기존 대출을 상환하는 전략이 필요합니다.
                             </div>
                         ) : (
-                            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 text-sm font-medium">
+                            <div className="p-4 rounded-xl bg-card border border-border text-primary text-sm font-medium">
                                 ✅ 규제 한도 내에 있습니다. 안정적인 대출 실행이 가능합니다.
                             </div>
                         )}

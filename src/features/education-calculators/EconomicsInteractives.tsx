@@ -74,7 +74,7 @@ const SliderRow: React.FC<SliderRowProps> = ({ label, value, min, max, step = 1,
   <div className="space-y-1">
     <div className="flex items-center justify-between">
       <label className="text-xs font-bold text-slate-600">{label}</label>
-      <span className="text-xs font-bold text-emerald-700 tabular-nums">{value}{unit}</span>
+      <span className="text-xs font-bold text-primary tabular-nums">{value}{unit}</span>
     </div>
     <input
       type="range"
@@ -83,7 +83,7 @@ const SliderRow: React.FC<SliderRowProps> = ({ label, value, min, max, step = 1,
       step={step}
       value={value}
       onChange={e => onChange(Number(e.target.value))}
-      className="w-full h-1.5 rounded-full appearance-none bg-emerald-200 accent-emerald-600 cursor-pointer"
+      className="w-full h-1.5 rounded-full appearance-none bg-muted accent-primary cursor-pointer"
       aria-label={label}
       aria-valuenow={value}
       aria-valuemin={min}
@@ -101,12 +101,12 @@ interface ToggleProps {
 const Toggle: React.FC<ToggleProps> = ({ label, value, onChange }) => (
   <button
     onClick={() => onChange(!value)}
-    className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
-      value ? 'bg-emerald-100 border-emerald-400 text-emerald-800' : 'bg-card border-border text-muted-foreground'
+    className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+      value ? 'bg-muted border-primary text-foreground' : 'bg-card border-border text-muted-foreground'
     }`}
     aria-pressed={value}
   >
-    <span className={`w-3 h-3 rounded-full border-2 ${value ? 'bg-emerald-500 border-emerald-500' : 'bg-card border-slate-300'}`} aria-hidden="true" />
+    <span className={`w-3 h-3 rounded-full border-2 ${value ? 'bg-primary border-primary' : 'bg-card border-slate-300'}`} aria-hidden="true" />
     {label}
   </button>
 );
@@ -173,10 +173,10 @@ export const SupplyDemandSimulator: React.FC = () => {
       : '';
 
   return (
-    <Card className="bg-card border border-emerald-100 shadow-xl rounded-2xl overflow-hidden mt-5 sm:mt-8">
-      <div className="bg-emerald-700 px-4 sm:px-6 py-5">
+    <Card className="bg-card border border-border shadow-xl rounded-2xl overflow-hidden mt-5 sm:mt-8">
+      <div className="bg-primary px-4 sm:px-6 py-5">
         <h3 className="text-lg font-bold text-white">수요공급 시뮬레이터</h3>
-        <p className="text-xs text-emerald-200 mt-1">슬라이더로 곡선을 이동하며 균형가격과 잉여를 확인하세요</p>
+        <p className="text-xs text-primary-foreground/80 mt-1">슬라이더로 곡선을 이동하며 균형가격과 잉여를 확인하세요</p>
       </div>
 
       <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -265,10 +265,10 @@ export const SupplyDemandSimulator: React.FC = () => {
           {/* Legend */}
           <div className="flex flex-wrap gap-3 mt-2 text-[10px]">
             <span className="flex items-center gap-1"><span className="w-4 h-0.5 bg-blue-500 inline-block" />수요 (D)</span>
-            <span className="flex items-center gap-1"><span className="w-4 h-0.5 bg-emerald-500 inline-block" />공급 (S)</span>
+            <span className="flex items-center gap-1"><span className="w-4 h-0.5 bg-primary inline-block" />공급 (S)</span>
             <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />균형점 (E)</span>
             {showSurplus && <span className="flex items-center gap-1"><span className="w-3 h-3 bg-blue-200 inline-block" />소비자 잉여</span>}
-            {showSurplus && <span className="flex items-center gap-1"><span className="w-3 h-3 bg-emerald-200 inline-block" />생산자 잉여</span>}
+            {showSurplus && <span className="flex items-center gap-1"><span className="w-3 h-3 bg-muted inline-block" />생산자 잉여</span>}
             {showTax && taxPerUnit > 0 && <span className="flex items-center gap-1"><span className="w-3 h-3 bg-orange-300 inline-block" />DWL</span>}
           </div>
         </div>
@@ -302,8 +302,8 @@ export const SupplyDemandSimulator: React.FC = () => {
           </div>
 
           {/* Elasticity note */}
-          <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-3">
-            <p className="text-[10px] font-bold text-emerald-700 mb-1">수요 탄력성 해석</p>
+          <div className="rounded-xl bg-card border border-border p-3">
+            <p className="text-[10px] font-bold text-foreground mb-1">수요 탄력성 해석</p>
             <p className="text-[10px] text-slate-600">
               {demandSlope <= 0.4
                 ? '탄력적 수요 — 가격 변화에 수량이 크게 반응합니다.'
@@ -351,7 +351,7 @@ const elasticityColors: Record<ElasticityClass, string> = {
   '완전비탄력': 'bg-rose-100 text-rose-700 border-rose-200',
   '비탄력적':   'bg-amber-100 text-amber-700 border-amber-200',
   '단위탄력':   'bg-sky-100 text-sky-700 border-sky-200',
-  '탄력적':     'bg-emerald-100 text-emerald-700 border-emerald-200',
+  '탄력적':     'bg-muted text-primary border-border',
   '완전탄력':   'bg-violet-100 text-violet-700 border-violet-200',
 };
 
@@ -389,19 +389,19 @@ export const ElasticityCalculator: React.FC = () => {
   const demandClass = classifyElasticity(demandElasticity);
   const supplyClass = classifyElasticity(supplyElasticity);
 
-  const inputClass = "w-full text-right text-sm bg-card border border-emerald-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-400";
+  const inputClass = "w-full text-right text-sm bg-card border border-border rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary";
 
   return (
-    <Card className="bg-card border border-emerald-100 shadow-xl rounded-2xl overflow-hidden mt-5 sm:mt-8">
-      <div className="bg-emerald-700 px-4 sm:px-6 py-5">
+    <Card className="bg-card border border-border shadow-xl rounded-2xl overflow-hidden mt-5 sm:mt-8">
+      <div className="bg-primary px-4 sm:px-6 py-5">
         <h3 className="text-lg font-bold text-white">탄력성 계산기</h3>
-        <p className="text-xs text-emerald-200 mt-1">호탄력성(Arc Elasticity) 공식 — 중간점 방법 사용</p>
+        <p className="text-xs text-primary-foreground/80 mt-1">호탄력성(Arc Elasticity) 공식 — 중간점 방법 사용</p>
       </div>
 
       <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Price inputs (shared) */}
         <div>
-          <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider mb-3">가격 변화 (공통)</p>
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-3">가격 변화 (공통)</p>
           <div className="grid grid-cols-2 gap-3 mb-4">
             <div>
               <label className="text-[10px] font-bold text-muted-foreground block mb-1">가격 1 (P₁)</label>
@@ -425,7 +425,7 @@ export const ElasticityCalculator: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-2">공급량 변화</p>
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">공급량 변화</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold text-muted-foreground block mb-1">공급량 1 (Q₁S)</label>

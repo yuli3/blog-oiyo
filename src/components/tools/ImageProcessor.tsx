@@ -82,7 +82,7 @@ export default function ImageProcessor({ locale = "ko", initialMode = "optimize"
 
   return <GameContainer title={t[0]} subtitle={t[1]} onReset={reset}>
     <div className="space-y-5">
-      <p className="rounded-lg border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{t[13]}</p>
+      <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-foreground">{t[13]}</p>
       <div className="flex flex-wrap gap-2"><button type="button" className={tab(mode === "optimize")} onClick={() => setMode("optimize")}>{t[2]}</button><button type="button" className={tab(mode === "grayscale")} onClick={() => setMode("grayscale")}>{t[3]}</button></div>
       <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={choose} />
       {!source ? <button type="button" className="w-full rounded-xl border-2 border-dashed border-border bg-muted/30 px-4 py-6 sm:py-12" onClick={() => inputRef.current?.click()}><span className="block font-semibold">{t[4]}</span><span className="mt-2 block text-sm text-muted-foreground">{t[11]}</span></button> : <>

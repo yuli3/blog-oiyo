@@ -51,8 +51,8 @@ export const VarianceAnalysis: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="space-y-4 p-4 bg-emerald-50/30 rounded-xl border border-emerald-100">
-                    <span className="text-xs font-bold text-emerald-600 uppercase">표준 데이터 (Standard)</span>
+                <div className="space-y-4 p-4 bg-card/30 rounded-xl border border-border">
+                    <span className="text-xs font-bold text-primary uppercase">표준 데이터 (Standard)</span>
                     <div className="grid grid-cols-2 gap-4">
                         <Field><FieldLabel htmlFor="variance-sq" className="text-slate-600">표준 허용량 (SQ)</FieldLabel><InputGroup className="border-slate-300 bg-card"><InputGroupInput id="variance-sq" type="number" value={sq} onChange={e => setSq(Number(e.target.value))} className="text-foreground"/></InputGroup></Field>
                         <Field><FieldLabel htmlFor="variance-sp" className="text-slate-600">표준 가격 (SP)</FieldLabel><InputGroup className="border-slate-300 bg-card"><InputGroupInput id="variance-sp" type="number" value={sp} onChange={e => setSp(Number(e.target.value))} className="text-foreground"/></InputGroup></Field>
